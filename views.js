@@ -688,11 +688,31 @@ function landing(site, ctx) {
   </nav>
 </section>`;
   if (next.length) body += `<section><h2>Next up</h2><div class="mcards">${next.map((r) => meetCard(r, tz)).join('')}</div>${ctx.meets.length > next.length ? '<p style="text-align:center;margin-top:14px"><a class="btn" href="/meets">See all meets</a></p>' : ''}</section>`;
+  body += siteFeatures();
   body += `</main>${siteFoot(site, ctx)}`;
   return layout({ title: SITE(), description: (site && site.tagline) || `${SITE()}: car meets, clubs and the people behind the builds.`, body, scripts: ['site.js'], image: ctx.origin && site && site.logo ? ctx.origin + small(site.logo, 720) : null });
 }
+/* What the site does, on the front page, so a first visit shows more than three buttons. */
+const SITE_FEATURES = [
+  ['Meet pages', 'Each meet gets its own page: date, time, the spot with directions, a countdown, house rules and last meet\'s turnout.'],
+  ['Food pre-orders', 'Order from the food trucks at a meet before you get there: pick a pickup time, pay by card, get an email when it\'s ready.'],
+  ['Parking maps', 'A satellite map of the lot with club rows, vendor rows, car show space, entrances and exits marked.'],
+  ['Meet alerts', 'Sign up once by email and hear about the next meet. One-tap unsubscribe in every email.'],
+  ['Member profiles', 'Every member gets a page for their build: a video behind it, car photos, the mod list, their Instagram and their club.'],
+  ['Club pages', 'Clubs get a page of their own with their logo, colors, crew and next meet, and can edit it without an account.'],
+  ['Vendor profiles', 'Food trucks and vendors get a profile with their video, food photos and where they park, and can ask for a spot at a meet.'],
+  ['Host portal', 'Hosts post and repeat meets, invite trucks, see pre-order counts, email updates and track turnout by spot.'],
+];
+function siteFeatures() {
+  return `<section class="site-features"><h2>What's on this site</h2>
+  <div class="feat-grid">${SITE_FEATURES.map(([t, d]) => `<div class="feat"><b>${esc(t)}</b><p class="dim">${esc(d)}</p></div>`).join('')}</div>
+  <p class="dim feat-more">It isn't only for car meets. The same pages, pre-orders, parking maps and vendor booking work for any event with a crowd and vendors: night markets, pop-ups, shows and festivals.</p>
+</section>`;
+}
+/* Credit line for the site's builder, on every page of the site's own (not on a host's own domain). */
+const MADE_BY = '<p class="made-by"><a href="https://www.instagram.com/jasonryean" target="_blank" rel="noopener">Made by Jason Ryan</a></p>';
 function siteFoot(site, ctx) {
-  return `<footer><div class="wrap">${ctx.instagram ? `<div class="social"><a href="https://instagram.com/${esc(ctx.instagram)}" rel="noopener">Instagram</a></div>` : ''}<p><a href="/">${esc(SITE())}</a></p></div></footer>`;
+  return `<footer><div class="wrap">${ctx.instagram ? `<div class="social"><a href="https://instagram.com/${esc(ctx.instagram)}" rel="noopener">Instagram</a></div>` : ''}<p><a href="/">${esc(SITE())}</a></p>${MADE_BY}</div></footer>`;
 }
 function meetsPage(site, ctx) {
   const tz = process.env.TIMEZONE || 'America/Phoenix';
