@@ -462,3 +462,13 @@ dialog.claim h2 { margin: 0 0 8px; font-size: 20px; }
 .member-edit .swatches button { width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
 .member-edit .swatches button[aria-pressed="true"] { border-color: var(--ink); }
 .member-edit .club-logo { width: 140px; max-height: 140px; object-fit: contain; display: block; margin: 6px 0; }
+
+/* Front page: what the site does */
+.site-features { margin-top: 36px; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.feat { border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 14px 16px; background: rgba(255,255,255,.03); }
+.feat b { display: block; margin-bottom: 6px; }
+.feat p { margin: 0; font-size: 14px; line-height: 1.45; }
+.feat-more { margin-top: 16px; text-align: center; font-size: 14px; }
+.made-by { margin-top: 10px; font-size: 13px; opacity: .6; }
+.made-by a { color: inherit; }
